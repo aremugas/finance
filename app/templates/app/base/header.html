@@ -1,0 +1,26 @@
+   
+  {% load static %}
+<header> 
+    <div class="row header-row">
+        <div class="col-1"></div>
+
+        <div class="col header-col-left">
+            
+                <img class="logo-img" src="{%  static 'app/img/logo.jpg' %}" alt="Finance Tracker Logo">
+
+        </div>
+
+        {% if request.user.is_authenticated %}
+        <div class="col header-col-right text-end">
+            <a href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-user-secret mx-4"></i>
+            </a>
+            <a href="{% url 'logout' %}" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="col-1"></div>
+    </div>
+</header>
